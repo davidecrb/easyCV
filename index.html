@@ -129,6 +129,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 @media(max-width:960px){.prev{position:static;height:auto;min-height:70vh;padding:16px 12px 32px}.prev .hint{display:none}.prev .go{display:inline-flex}}
 </style>
 
+<style>
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,12px);background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:12px;font-size:14.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:961px){.toast{left:250px}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <main class="app" id="app" data-v="edit">
   <section class="form" aria-label="Modulo">
     <nav class="steps" id="steps" aria-label="Passaggi"></nav>
@@ -413,7 +419,8 @@ function body(){
   case 0:return`<p class="lbl" style="margin:0 0 10px">Modello</p><div class="tpls">${TPL.map(t=>`<button type="button" class="tpl" data-tpl="${t.id}" aria-pressed="${S.tpl===t.id}"><div class="mini">${t.m}</div><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
     <p class="lbl" style="margin:0 0 10px">Colore</p><div class="sw">${PAL.map((p,i)=>`<button type="button" data-pal="${i}" aria-pressed="${S.pal===i}" aria-label="${p.n}" title="${p.n}" style="background:linear-gradient(135deg,${p.t} 50%,${p.a} 50%)"></button>`).join('')}</div>
     <label class="chk"><input type="checkbox" data-k="showPhoto" ${S.showPhoto?'checked':''}> Includi la foto nel curriculum</label>
-    <p class="note">Non sai da dove partire? <button type="button" class="btn" id="sample" style="min-height:36px;padding:6px 12px;margin-left:4px">Compila con l'esempio</button></p>`;
+    <div class="note"><p style="margin:0">Non sai da dove partire? Inserisci dati di esempio e poi sostituiscili con i tuoi.</p><button type="button" class="btn" id="sample" style="margin-top:10px">Compila con l'esempio</button>
+    <div class="confirm" id="sc">I dati che hai già inserito verranno sostituiti. <button class="btn" type="button" id="scy">Sì, sostituisci</button><button class="btn" type="button" id="scn">Annulla</button></div></div>`;
   case 1:return`${S.showPhoto?`<div class="photo"><div class="av" id="av" style="${S.photo?`background-image:url('${S.photo}')`:''}">${S.photo?'':svg('user',1.5).replace('<svg','<svg width="34" height="34"')}</div><div><p class="lbl" style="margin:0 0 8px">Foto</p><div class="acts"><label class="btn" for="ph">${S.photo?'Cambia foto':'Carica foto'}</label>${S.photo?'<button class="btn" type="button" id="phx">Rimuovi</button>':''}</div><input type="file" id="ph" accept="image/*"></div></div>`:''}
     <div class="row2">${fld('nome','Nome','Davide',{ac:'given-name'})}${fld('cognome','Cognome','Carbone',{ac:'family-name'})}</div>
     ${fld('titolo','Titolo o qualifica','Es. Diplomato in Informatica',{hint:'Compare sotto il nome.'})}
@@ -444,8 +451,15 @@ function draw(){
   stepsEl.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});
   try{sessionStorage.setItem('cv-step',step)}catch(e){}
 }
-const go=i=>{step=Math.max(0,Math.min(8,i));draw();document.querySelector('.form').scrollIntoView({block:'start'})};
+const go=i=>{step=Math.max(0,Math.min(8,i));draw();window.scrollTo({top:0});pane.scrollTop=0};
 const update=()=>{persist();preview()};
+const TXT=['nome','cognome','titolo','nascita','telefono','email','indirizzo','citta','web','patenti','about','interessi','competenzeIntro','competenze','soft'];
+const hasData=()=>TXT.some(k=>String(S[k]||'').trim())||['edu','exp','cert','lang'].some(k=>S[k].some(filled));
+const toastEl=document.getElementById('toast');let toastT;
+const toast=t=>{toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),4000)};
+function fillSample(){const keep={tpl:S.tpl,pal:S.pal,showPhoto:S.showPhoto,photo:S.photo};
+  S=Object.assign(BLANK(),JSON.parse(JSON.stringify(P)),keep);update();go(1);
+  toast('Esempio inserito: ora sostituisci i campi con i tuoi dati.')}
 
 pane.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.k){S[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;if(t.type==='checkbox'){draw()}update()}
@@ -460,7 +474,9 @@ pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
     const cards=pane.querySelectorAll('.card');cards[cards.length-1]?.querySelector('input')?.focus()}
   else if(d.rm){const[k,i]=d.rm.split(':');S[k].splice(+i,1);draw();update()}
   else if(d.mv){const[k,i,dir]=d.mv.split(':'),a=S[k],j=+i+ +dir;[a[+i],a[j]]=[a[j],a[+i]];draw();update()}
-  else if(b.id==='sample'){const keep={tpl:S.tpl,pal:S.pal,showPhoto:S.showPhoto,photo:S.photo};S=Object.assign(BLANK(),JSON.parse(JSON.stringify(P)),keep);draw();update()}
+  else if(b.id==='sample'){if(hasData())document.getElementById('sc').classList.add('on');else fillSample()}
+  else if(b.id==='scy')fillSample();
+  else if(b.id==='scn')document.getElementById('sc').classList.remove('on');
   else if(b.id==='phx'){S.photo='';draw();update()}
   else if(b.id==='dl')exportPdf(b);
   else if(b.id==='reset')document.getElementById('rc').classList.add('on');

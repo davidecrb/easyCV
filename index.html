@@ -255,6 +255,7 @@ body[data-screen=home] .toast{left:50%}
 .cv .dots i{width:7px;height:7px;border-radius:50%;background:var(--l)}
 .cv .dots i.on{background:var(--a)}
 .cv .pic{border-radius:50%;background:var(--t) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--a)}
+.cv h3.cont span{font-size:.62em;color:#8a908c;font-family:Montserrat,Arial,sans-serif;font-weight:500;letter-spacing:0}
 .cv .priv{margin-top:auto;font-size:10.5px;color:#6b716d;padding-top:18px}
 .cv .tags{display:flex;flex-wrap:wrap;gap:6px}
 .cv .tags li{background:var(--t);border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:500}
@@ -422,17 +423,23 @@ const LAY={
 };
 const cvHTML=exp=>{EXP=exp;const p=PAL[S.pal]||PAL[0];const out=`<div class="cv ${S.tpl}" style="--t:${p.t};--l:${p.l};--a:${p.a}">${(LAY[S.tpl]||LAY.classic)()}</div>`;EXP=false;return out};
 
-/* Sposta alla pagina successiva i blocchi che verrebbero tagliati */
+/* Impaginazione: le sezioni restano intere; quelle troppo lunghe si dividono solo tra una voce e l'altra, con il titolo ripetuto */
 function paginate(cv){
-  const top0=()=>cv.getBoundingClientRect().top;
   const sc=cv.getBoundingClientRect().height/cv.offsetHeight||1;
-  for(const el of cv.querySelectorAll('.it,.s>h3,.ds,.bl li,.lang li,.ct li,.s>div>p,.priv')){
-    const r=el.getBoundingClientRect(),t=(r.top-top0())/sc,b=(r.bottom-top0())/sc,hh=b-t;
-    if(hh>PAGE*.6)continue;
-    const keep=el.tagName==='H3'?70:0;
-    const pg=Math.floor(t/PAGE);
-    if(Math.floor((b+keep-1)/PAGE)>pg){el.style.marginTop=((pg+1)*PAGE-t+38)+'px'}
+  const pos=el=>{const a=cv.getBoundingClientRect().top,r=el.getBoundingClientRect();return[(r.top-a)/sc,(r.bottom-a)/sc]};
+  const cross=(t,b)=>Math.floor(t/PAGE)!==Math.floor((b-1)/PAGE);
+  const push=(el,t)=>{el.style.marginTop=((parseFloat(el.style.marginTop)||0)+(Math.floor(t/PAGE)+1)*PAGE-t+40)+'px'};
+  for(const s of cv.querySelectorAll('.s')){
+    const[t,b]=pos(s);if(!cross(t,b))continue;
+    if(b-t<=PAGE*.6){push(s,t);continue}
+    const h=s.querySelector('h3'),first=s.querySelector('.it,li,div>p');
+    if(h&&first){const[ht]=pos(h),[,fb]=pos(first);if(cross(ht,fb)){push(s,t);continue}}
+    for(const el of s.querySelectorAll('.it,li,div>p')){
+      const[et,eb]=pos(el);if(!cross(et,eb)||eb-et>PAGE*.6)continue;
+      if(h&&(el.classList.contains('it')||el.matches('div>p'))){const c=document.createElement('h3');c.className='cont';c.innerHTML=h.innerHTML+' <span>(segue)</span>';el.before(c);push(c,et)}
+      else push(el,et)}
   }
+  for(const el of cv.querySelectorAll('.priv')){const[t,b]=pos(el);if(cross(t,b))push(el,t)}
   const pages=Math.max(1,Math.ceil((cv.offsetHeight-2)/PAGE));
   cv.style.minHeight=pages*PAGE+'px';return pages;
 }

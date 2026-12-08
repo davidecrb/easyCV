@@ -214,29 +214,54 @@ body[data-screen=home] .toast{left:50%}
 <style>
 .dlg{position:fixed;inset:0;z-index:30;background:rgba(14,20,16,.48);display:grid;place-items:center;padding:16px;animation:dfade .2s ease}
 .dlg[hidden]{display:none}
-.dlg-card{position:relative;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:420px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:dpop .28s cubic-bezier(.2,.9,.3,1.2)}
+.dlg-card{position:relative;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:420px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:dpop .28s cubic-bezier(.2,.9,.3,1.2)}
 .dlg-card .x{position:absolute;top:12px;right:12px}
 .dlg-ill{width:92px;height:92px;margin:4px auto 14px;border-radius:50%;background:light-dark(var(--t),color-mix(in srgb,var(--a) 22%,var(--panel)));display:grid;place-items:center;color:var(--a)}
 .dlg-ill svg{width:50px;height:50px}
-.dlg-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px}
+.dlg-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px;padding:0 40px;text-wrap:balance}
 .dlg-card p{margin:0;color:var(--mute);font-size:15.5px}
-.dlg-acts{display:grid;gap:10px;margin-top:20px}
+.dlg-acts{display:grid;gap:10px;margin-top:16px}
+.amt{margin-top:18px}
+.amt-big{display:flex;align-items:baseline;justify-content:center;gap:4px;border:1.5px solid var(--line);border-radius:18px;background:var(--field);padding:10px 16px;transition:border-color .2s,box-shadow .2s;cursor:text}
+.amt-big:focus-within{border-color:var(--a);box-shadow:0 0 0 4px var(--t)}
+.amt-big span{font:600 34px Manrope,sans-serif;color:var(--mute)}
+.amt-big input{width:2ch;min-width:1.2ch;max-width:7ch;border:0;background:none;color:var(--ink);font:700 46px/1.1 Manrope,sans-serif;text-align:center;padding:0;outline:none;letter-spacing:-.02em}
+.amt-cap{display:block;font-size:13px;color:var(--mute);margin:8px 0 12px}
+.amt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.amt-row button{min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:15.5px;cursor:pointer}
+.amt-row button[aria-pressed=true]{border-color:var(--a);background:var(--a);color:#fff}
+.amt-err{color:#b0493d;font-size:13.5px;margin:10px 0 0}
+#donGo[aria-disabled=true]{opacity:.5;pointer-events:none}
+
 .dlg-acts .btn{width:100%;min-height:50px;font-size:16px;text-decoration:none}
 .dlg-fine{font-size:13px!important;margin-top:12px!important}
 .dlg-note{color:#b0493d!important;font-size:13.5px!important;margin-top:8px!important}
 @keyframes dfade{from{opacity:0}}
 @keyframes dpop{from{opacity:0;transform:translateY(16px) scale(.97)}}
-@media(max-width:600px){.dlg{place-items:end center;padding:0}.dlg-card{max-width:none;border-radius:22px 22px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(max-height:720px){.dlg-ill{display:none}}
+@media(max-width:360px){.amt-row button{font-size:14.5px}.amt-big input{font-size:40px}}
+@media(max-width:600px){.dlg{place-items:end center;padding:0}.dlg-card{max-height:94dvh;max-width:none;border-radius:22px 22px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 </style>
 <div class="dlg" id="don" hidden role="dialog" aria-modal="true" aria-labelledby="donT" aria-describedby="donP">
   <div class="dlg-card">
     <button type="button" class="ib x" id="donX" aria-label="Chiudi senza scaricare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="dlg-ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h24v9a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 23h3a5 5 0 0 1 0 10h-4"/><path d="M17 8c-2 3 2 4 0 7M24 7c-2 3 2 4 0 7M31 8c-2 3 2 4 0 7"/></svg></div>
     <h3 id="donT">Il tuo CV è pronto</h3>
-    <p id="donP">Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi offrire un caffè: aiuta a coprire i costi e a migliorare l'app.</p>
+    <p id="donP">Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi lasciare una piccola donazione: aiuta a coprire i costi e a migliorare l'app.</p>
     <p class="dlg-note" id="donNote" hidden>Il link per le donazioni non è ancora configurato.</p>
+    <div class="amt" id="amt">
+      <label class="amt-big" for="amtIn"><span>€</span><input id="amtIn" type="text" inputmode="decimal" value="5" maxlength="7" aria-label="Importo della donazione in euro" autocomplete="off"></label>
+      <span class="amt-cap">Scrivi l'importo che preferisci, oppure scegline uno</span>
+      <div class="amt-row" role="group" aria-label="Importi rapidi">
+        <button type="button" data-amt="2" aria-pressed="false">2 €</button>
+        <button type="button" data-amt="5" aria-pressed="true">5 €</button>
+        <button type="button" data-amt="10" aria-pressed="false">10 €</button>
+        <button type="button" data-amt="20" aria-pressed="false">20 €</button>
+      </div>
+      <p class="amt-err" id="amtErr" role="alert" hidden></p>
+    </div>
     <div class="dlg-acts">
-      <a class="btn pri" id="donGo" href="#" target="_blank" rel="noopener">Offri un caffè</a>
+      <a class="btn pri" id="donGo" href="#" target="_blank" rel="noopener">Dona 5 € con PayPal</a>
       <button type="button" class="btn" id="donNo">No grazie, scarica il CV</button>
     </div>
     <p class="dlg-fine" id="donFine">La donazione è facoltativa: il download è gratuito in ogni caso.</p>
@@ -803,17 +828,31 @@ const DONATE_URL='https://paypal.me/DavideCarbone2007'; // ← metti qui il tuo 
 const donOk=()=>/^https:\/\//.test(DONATE_URL)&&!/TUONOME/.test(DONATE_URL);
 const don=document.getElementById('don'),donGo=document.getElementById('donGo'),donNo=document.getElementById('donNo');
 let donBtn=null,donPrevFocus=null;
-donGo.href=donOk()?DONATE_URL:'#';
+let donAmt=5;
+const amtIn=document.getElementById('amtIn');
+const fmtEur=n=>n.toLocaleString('it-IT',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const amtFit=()=>{amtIn.style.width=Math.max(1.2,amtIn.value.length*.98+.3)+'ch'};
+function donRefresh(){amtFit();const err=document.getElementById('amtErr'),ok=donAmt!==null&&donAmt>=1&&donAmt<=1000;
+  document.querySelectorAll('[data-amt]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.amt===donAmt)));
+  err.hidden=ok||donAmt===null;err.textContent='Puoi donare da 1 a 1000 €.';
+  donGo.setAttribute('aria-disabled',String(!ok));
+  donGo.textContent=donAmt===null?'Scrivi un importo':ok?`Dona ${fmtEur(donAmt)} € con PayPal`:'Importo non valido';
+  donGo.href=ok&&donOk()?`${DONATE_URL.replace(/\/$/,'')}/${(Math.round(donAmt*100)/100).toFixed(2).replace(/\.00$/,'')}EUR`:'#'}
+document.getElementById('amt').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(!b)return;donAmt=+b.dataset.amt;amtIn.value=b.dataset.amt;donRefresh()});
+amtIn.addEventListener('input',()=>{let v=amtIn.value.replace(/[^\d.,]/g,'');const m=v.match(/^(\d{0,4})(?:[.,](\d{0,2}))?/);v=m?(m[1]+(m[0].match(/[.,]/)?','+(m[2]||''):'')):'';amtIn.value=v;
+  const n=parseFloat(v.replace(',','.'));donAmt=v===''||isNaN(n)?null:Math.round(n*100)/100;donRefresh()});
+amtIn.addEventListener('focus',()=>setTimeout(()=>amtIn.select(),0));
+donRefresh();
 function donSet(thanks){document.getElementById('donT').textContent=thanks?'Grazie di cuore!':'Il tuo CV è pronto';
-  document.getElementById('donP').textContent=thanks?'Il tuo sostegno aiuta a mantenere il sito gratuito per tutti. Ora puoi scaricare il tuo curriculum.':'Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi offrire un caffè: aiuta a coprire i costi e a migliorare l\'app.';
-  donGo.hidden=thanks;document.getElementById('donFine').hidden=thanks;document.getElementById('donNote').hidden=true;
+  document.getElementById('donP').textContent=thanks?'Il tuo sostegno aiuta a mantenere il sito gratuito per tutti. Ora puoi scaricare il tuo curriculum.':'Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi lasciare una piccola donazione: aiuta a coprire i costi e a migliorare l\'app.';
+  donGo.hidden=thanks;document.getElementById('amt').hidden=thanks;document.getElementById('donFine').hidden=thanks;document.getElementById('donNote').hidden=true;
   donNo.textContent=thanks?'Scarica il CV':'No grazie, scarica il CV';donNo.classList.toggle('pri',thanks)}
 function askDonation(b){let seen=false;try{seen=sessionStorage.getItem('cv-don')==='1'}catch(e){}
   if(seen){exportPdf(b);return}
   donBtn=b;donPrevFocus=document.activeElement;donSet(false);don.hidden=false;setTimeout(()=>donGo.focus(),50)}
 function donClose(){don.hidden=true;try{donPrevFocus&&donPrevFocus.focus()}catch(e){}}
 const donSeen=()=>{try{sessionStorage.setItem('cv-don','1')}catch(e){}};
-donGo.addEventListener('click',e=>{if(!donOk()){e.preventDefault();document.getElementById('donNote').hidden=false;return}donSeen();setTimeout(()=>donSet(true),300)});
+donGo.addEventListener('click',e=>{if(donGo.getAttribute('aria-disabled')==='true'){e.preventDefault();return}if(!donOk()){e.preventDefault();document.getElementById('donNote').hidden=false;return}donSeen();setTimeout(()=>donSet(true),300)});
 donNo.addEventListener('click',()=>{donSeen();donClose();if(donBtn)exportPdf(donBtn)});
 document.getElementById('donX').addEventListener('click',donClose);
 don.addEventListener('click',e=>{if(e.target===don)donClose()});

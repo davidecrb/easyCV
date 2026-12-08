@@ -1,5 +1,5 @@
 // Cache per l'uso offline: file dell'app subito, font di Google alla prima visita.
-const V='crea-cv-v9';
+const V='crea-cv-v10';
 const CORE=['./','index.html','manifest.webmanifest','lib/html2canvas.min.js','lib/jspdf.umd.min.js','lib/pdf.min.js','lib/pdf.worker.min.js','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

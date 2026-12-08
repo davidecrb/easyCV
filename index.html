@@ -23,6 +23,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#151715);--panel:light-dark(#ffffff,#1e211f);--ink:light-dark(#1f2421,#e8ebe7);--mute:light-dark(#69716b,#a3aba5);--line:light-dark(#e3e7e2,#323733);--desk:light-dark(#eceeea,#101210);--a:#4d6b55;--t:#eef3ee;--l:#cfdccf;--field:light-dark(#fbfcfb,#171a18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -210,6 +211,37 @@ body[data-screen=home] .toast{left:50%}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:961px){.toast{left:250px;max-width:440px}}
 </style>
+<style>
+.dlg{position:fixed;inset:0;z-index:30;background:rgba(14,20,16,.48);display:grid;place-items:center;padding:16px;animation:dfade .2s ease}
+.dlg[hidden]{display:none}
+.dlg-card{position:relative;background:var(--panel);color:var(--ink);border-radius:22px;width:100%;max-width:420px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:dpop .28s cubic-bezier(.2,.9,.3,1.2)}
+.dlg-card .x{position:absolute;top:12px;right:12px}
+.dlg-ill{width:92px;height:92px;margin:4px auto 14px;border-radius:50%;background:light-dark(var(--t),color-mix(in srgb,var(--a) 22%,var(--panel)));display:grid;place-items:center;color:var(--a)}
+.dlg-ill svg{width:50px;height:50px}
+.dlg-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px}
+.dlg-card p{margin:0;color:var(--mute);font-size:15.5px}
+.dlg-acts{display:grid;gap:10px;margin-top:20px}
+.dlg-acts .btn{width:100%;min-height:50px;font-size:16px;text-decoration:none}
+.dlg-fine{font-size:13px!important;margin-top:12px!important}
+.dlg-note{color:#b0493d!important;font-size:13.5px!important;margin-top:8px!important}
+@keyframes dfade{from{opacity:0}}
+@keyframes dpop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@media(max-width:600px){.dlg{place-items:end center;padding:0}.dlg-card{max-width:none;border-radius:22px 22px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+</style>
+<div class="dlg" id="don" hidden role="dialog" aria-modal="true" aria-labelledby="donT" aria-describedby="donP">
+  <div class="dlg-card">
+    <button type="button" class="ib x" id="donX" aria-label="Chiudi senza scaricare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dlg-ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h24v9a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 23h3a5 5 0 0 1 0 10h-4"/><path d="M17 8c-2 3 2 4 0 7M24 7c-2 3 2 4 0 7M31 8c-2 3 2 4 0 7"/></svg></div>
+    <h3 id="donT">Il tuo CV è pronto</h3>
+    <p id="donP">Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi offrire un caffè: aiuta a coprire i costi e a migliorare l'app.</p>
+    <p class="dlg-note" id="donNote" hidden>Il link per le donazioni non è ancora configurato.</p>
+    <div class="dlg-acts">
+      <a class="btn pri" id="donGo" href="#" target="_blank" rel="noopener">Offri un caffè</a>
+      <button type="button" class="btn" id="donNo">No grazie, scarica il CV</button>
+    </div>
+    <p class="dlg-fine" id="donFine">La donazione è facoltativa: il download è gratuito in ogni caso.</p>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <main class="app" id="app" data-v="edit">
   <section class="form" aria-label="Modulo">
@@ -562,7 +594,7 @@ pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   else if(b.id==='scy')fillSample();
   else if(b.id==='scn')document.getElementById('sc').classList.remove('on');
   else if(b.id==='phx'){S.photo='';draw();update()}
-  else if(b.id==='dl')exportPdf(b);
+  else if(b.id==='dl')askDonation(b);
   else if(b.id==='reset')document.getElementById('rc').classList.add('on');
   else if(b.id==='rcn')document.getElementById('rc').classList.remove('on');
   else if(b.id==='rcy'){S=BLANK();applyAccent();step=0;draw();update()}});
@@ -765,6 +797,29 @@ async function exportPdf(btn){
   }catch(e){say('Qualcosa è andato storto nella creazione del PDF. Riprova.','err')}
   finally{box.remove();btn.classList.remove('busy');btn.textContent=lbl;if(/ok/.test(msg.className)){btn.classList.remove('ok-flash');void btn.offsetWidth;btn.classList.add('ok-flash')}}
 }
+
+/* ---------- Proposta di donazione prima del download ---------- */
+const DONATE_URL='https://paypal.me/DavideCarbone2007'; // ← metti qui il tuo link: PayPal.me, Ko-fi, Buy Me a Coffee…
+const donOk=()=>/^https:\/\//.test(DONATE_URL)&&!/TUONOME/.test(DONATE_URL);
+const don=document.getElementById('don'),donGo=document.getElementById('donGo'),donNo=document.getElementById('donNo');
+let donBtn=null,donPrevFocus=null;
+donGo.href=donOk()?DONATE_URL:'#';
+function donSet(thanks){document.getElementById('donT').textContent=thanks?'Grazie di cuore!':'Il tuo CV è pronto';
+  document.getElementById('donP').textContent=thanks?'Il tuo sostegno aiuta a mantenere il sito gratuito per tutti. Ora puoi scaricare il tuo curriculum.':'Questo sito è gratuito e lo resterà. Se ti è stato utile, puoi offrire un caffè: aiuta a coprire i costi e a migliorare l\'app.';
+  donGo.hidden=thanks;document.getElementById('donFine').hidden=thanks;document.getElementById('donNote').hidden=true;
+  donNo.textContent=thanks?'Scarica il CV':'No grazie, scarica il CV';donNo.classList.toggle('pri',thanks)}
+function askDonation(b){let seen=false;try{seen=sessionStorage.getItem('cv-don')==='1'}catch(e){}
+  if(seen){exportPdf(b);return}
+  donBtn=b;donPrevFocus=document.activeElement;donSet(false);don.hidden=false;setTimeout(()=>donGo.focus(),50)}
+function donClose(){don.hidden=true;try{donPrevFocus&&donPrevFocus.focus()}catch(e){}}
+const donSeen=()=>{try{sessionStorage.setItem('cv-don','1')}catch(e){}};
+donGo.addEventListener('click',e=>{if(!donOk()){e.preventDefault();document.getElementById('donNote').hidden=false;return}donSeen();setTimeout(()=>donSet(true),300)});
+donNo.addEventListener('click',()=>{donSeen();donClose();if(donBtn)exportPdf(donBtn)});
+document.getElementById('donX').addEventListener('click',donClose);
+don.addEventListener('click',e=>{if(e.target===don)donClose()});
+document.addEventListener('keydown',e=>{if(don.hidden)return;if(e.key==='Escape')donClose();
+  if(e.key==='Tab'){const f=[...don.querySelectorAll('button,a')].filter(x=>!x.hidden&&x.offsetParent);const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 
 /* ---------- Schermata iniziale ---------- */
 const imsg=document.getElementById('imsg'),isum=document.getElementById('isum'),dropEl=document.getElementById('drop'),pdfIn=document.getElementById('pdfIn'),pdfBtn=document.getElementById('pdfBtn');

@@ -1,7 +1,7 @@
 {
-  "name": "Crea il tuo CV",
-  "short_name": "Crea CV",
-  "description": "Crea il tuo curriculum da un modello e salvalo in PDF.",
+  "name": "FreeForAllCV – Crea il tuo curriculum",
+  "short_name": "FreeForAllCV",
+  "description": "Crea il tuo curriculum gratis da un modello e salvalo in PDF.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,21 @@
   "background_color": "#f6f7f5",
   "theme_color": "#4d6b55",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

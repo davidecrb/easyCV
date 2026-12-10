@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy – FreeForAllCV</title>
+<meta name="description" content="Informativa sulla privacy di FreeForAllCV: quali dati vengono trattati, dove restano i dati del tuo curriculum e come cancellarli.">
+<link rel="canonical" href="https://www.freeforallcv.it/privacy.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4d6b55">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeForAllCV">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://www.freeforallcv.it/privacy.html">
+<meta property="og:title" content="Privacy – FreeForAllCV">
+<meta property="og:description" content="Il tuo curriculum resta sul tuo dispositivo: ecco come funziona.">
+<meta property="og:image" content="https://www.freeforallcv.it/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: una guida calma e pratica, come un buon manuale scolastico.
+   IDEA: una pagina di quaderno ben ordinata, con esempi "prima/dopo" come appunti a margine.
+   PICTURE: il riquadro di riepilogo iniziale e la checklist finale.
+   COLOUR and TYPE: bianco, salvia #4d6b55 come nell'app; DM Serif Display + Manrope.
+   LAYOUT: una colonna di lettura da 70 caratteri, indice in alto, invito all'app in fondo. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#151715);--panel:light-dark(#fff,#1e211f);--ink:light-dark(#1f2421,#e8ebe7);--mute:light-dark(#5f6862,#a3aba5);--line:light-dark(#e3e7e2,#323733);--a:#4d6b55;--a2:light-dark(#4d6b55,#8fb59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--a2)}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px Manrope,sans-serif;color:var(--ink);text-decoration:none;flex:1}
+.brand i{width:32px;height:32px;border-radius:9px;background:var(--a);display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--a);color:#fff;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 40px}
+h1{font-size:clamp(34px,5vw,50px);margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);margin:0 0 26px}
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 28px}
+.sum b{display:block;margin-bottom:6px}
+.sum ol{margin:0;padding-left:22px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14.5px;font-weight:600;text-decoration:none;color:var(--ink)}
+h2{font-size:clamp(26px,3.6vw,32px);margin:46px 0 12px;scroll-margin-top:84px}
+p,li{max-width:70ch}
+ul.dot{padding-left:22px}ul.dot li{margin-bottom:6px}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0 8px}
+.ex div{border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.55;border:1px solid var(--line);background:var(--panel)}
+.ex small{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.ex .no small{color:#b0493d}.ex .si{border-color:var(--a)}.ex .si small{color:var(--a2)}
+@media(max-width:600px){.ex{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute)}
+td:first-child{font-weight:700;white-space:nowrap}
+.check{list-style:none;padding:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check li::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--a);flex:none;margin-top:4px}
+.cta{margin:44px 0 0;background:var(--a);color:#fff;border-radius:20px;padding:26px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cta div{flex:1 1 260px}
+.cta h2{color:#fff;margin:0 0 4px;font-size:28px}
+.cta p{margin:0;opacity:.9}
+.cta .btn{background:#fff;color:#2b3d30}
+.note{font-size:14.5px;color:var(--mute)}
+footer{max-width:760px;margin:0 auto;padding:18px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i>FreeForAllCV</a>
+  <a class="btn" href="index.html">Crea il tuo CV</a>
+</header>
+
+<main>
+  <h1>Privacy</h1>
+  <p class="lead">FreeForAllCV è pensato per non raccogliere i tuoi dati. Qui trovi, in modo semplice, cosa succede alle informazioni che inserisci e quali servizi esterni entrano in gioco.</p>
+
+  <div class="sum">
+    <b>In breve</b>
+    <ol>
+      <li>I dati del tuo curriculum restano sul tuo dispositivo e non vengono inviati a nessun server.</li>
+      <li>Non usiamo cookie di profilazione, pubblicità o strumenti di statistica.</li>
+      <li>Puoi cancellare la bozza salvata in qualsiasi momento.</li>
+    </ol>
+  </div>
+
+  <h2 id="titolare">Chi gestisce il sito</h2>
+  <p>Il sito www.freeforallcv.it è gestito da un privato. Per qualsiasi domanda sulla privacy puoi scrivere a <a href="mailto:info@freeforallcv.it">info@freeforallcv.it</a>.</p>
+
+  <h2 id="cv">I dati del tuo curriculum</h2>
+  <ul class="dot">
+    <li>Tutto ciò che scrivi nei campi, compresa l'eventuale foto, viene elaborato <b>solo nel tuo browser</b>. Non viene trasmesso a noi né ad altri.</li>
+    <li>Per non farti perdere il lavoro, il sito salva una <b>bozza nella memoria del browser</b> del tuo dispositivo (archiviazione locale). Nessun altro può leggerla da internet.</li>
+    <li>Quando carichi un PDF per modificarlo, il file viene <b>letto sul tuo dispositivo</b> e non viene inviato da nessuna parte.</li>
+    <li>Il PDF che scarichi contiene, oltre al curriculum visibile, una copia dei dati inseriti, così puoi riaprirlo e modificarlo con FreeForAllCV. Non contiene la foto se hai scelto di non mostrarla.</li>
+  </ul>
+
+  <h2 id="cancellare">Come cancellare i tuoi dati</h2>
+  <p>Nella pagina iniziale, accanto a «Riprendi la bozza», usa il pulsante <b>Elimina</b>. In alternativa, all'ultimo passo dell'editor scegli <b>Cancella i miei dati e ricomincia</b>. Puoi anche cancellare i dati del sito dalle impostazioni del browser. Se usi un computer condiviso, ti consigliamo di cancellare la bozza dopo aver scaricato il CV.</p>
+
+  <h2 id="tecnici">Dati tecnici di navigazione</h2>
+  <p>Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. Come avviene per qualsiasi sito web, per mostrarti le pagine i server del servizio di hosting ricevono dati tecnici come l'indirizzo IP e il tipo di browser, che GitHub può conservare per motivi di sicurezza e funzionamento. Noi non riceviamo né usiamo questi dati. Per maggiori informazioni puoi consultare l'informativa sulla privacy di GitHub.</p>
+  <p>Caratteri tipografici e componenti del sito sono ospitati sullo stesso sito: la navigazione non contatta servizi esterni come Google Fonts.</p>
+
+  <h2 id="donazioni">Donazioni</h2>
+  <p>Se scegli di fare una donazione, vieni indirizzato a PayPal. Il pagamento avviene interamente su PayPal, secondo la sua informativa sulla privacy. Come destinatario della donazione riceviamo da PayPal le informazioni che PayPal mostra normalmente a chi riceve un pagamento, per esempio nome e importo. Le usiamo solo per gestire la donazione e non le cediamo a terzi.</p>
+
+  <h2 id="cookie">Cookie</h2>
+  <p>FreeForAllCV non usa cookie di profilazione, pubblicità né strumenti di statistica. L'unica memoria usata è quella locale del browser per la bozza del curriculum e alcune preferenze tecniche, necessaria al funzionamento del servizio che hai richiesto.</p>
+
+  <h2 id="diritti">I tuoi diritti</h2>
+  <p>In base al Regolamento UE 2016/679 (GDPR) hai diritto, tra l'altro, di chiedere l'accesso, la rettifica o la cancellazione dei dati che ti riguardano, scrivendo a <a href="mailto:info@freeforallcv.it">info@freeforallcv.it</a>. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali.</p>
+
+  <h2 id="modifiche">Modifiche</h2>
+  <p>Questa informativa può essere aggiornata se il sito cambia. Ultimo aggiornamento: 11 dicembre 2026.</p>
+
+  <section class="cta">
+    <div><h2>Pronto a creare il tuo CV?</h2><p>Gratis, senza registrazione, con i dati che restano sul tuo dispositivo.</p></div>
+    <a class="btn" href="index.html">Crea il tuo CV</a>
+  </section>
+</main>
+<footer><span>© 2026 FreeForAllCV</span><span><a href="index.html">Torna all'app</a> · <a href="come-scrivere-un-curriculum.html">Guida al curriculum</a></span></footer>
+</body>
+</html>

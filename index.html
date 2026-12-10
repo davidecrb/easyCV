@@ -2,11 +2,14 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeForAllCV – Crea il tuo curriculum gratis in PDF</title>
 <meta name="description" content="Crea il tuo curriculum vitae gratis e senza registrazione: scegli un modello, compila i campi con l'anteprima dal vivo e scarica il PDF. Puoi anche importare e modificare il CV che hai già.">
 <link rel="canonical" href="https://www.freeforallcv.it/">
 <meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#4d6b55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -29,9 +32,7 @@
 <meta name="twitter:description" content="Scegli un modello, compila i campi e scarica il PDF. Gratis e senza registrazione.">
 <meta name="twitter:image" content="https://www.freeforallcv.it/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FreeForAllCV","url":"https://www.freeforallcv.it/","description":"Crea il tuo curriculum vitae gratis e scaricalo in PDF. Quattro modelli, anteprima dal vivo e importazione di un CV esistente.","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE: calmo, ordinato, da studio di grafica editoriale — guida l'utente senza fretta.
    IDEA: un tavolo da lavoro con il foglio A4 accanto al modulo; il foglio è la figura.
@@ -165,7 +166,7 @@ body[data-screen=home] .top{display:none}
 /* sotto la copertina */
 .more{max-width:1200px;margin:0 auto;padding:clamp(34px,5vw,64px) max(5vw,16px) 40px}
 .more h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 22px}
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px}
 .feats li{display:grid;align-content:start;gap:6px;padding-top:16px;border-top:2px solid var(--l)}
 .feats b{font-size:16px}
 .feats span{color:var(--mute);font-size:14.5px}
@@ -176,6 +177,30 @@ body[data-screen=home] .top{display:none}
 .guide .btn{text-decoration:none}
 .foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
 .foot a{color:var(--a2);font-weight:600}
+.foot-l{display:flex;gap:16px;flex-wrap:wrap}
+.gal{margin:0 0 56px}
+.gal-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.gal-h h2{margin:0}
+.gal-h p{margin:0;color:var(--mute);max-width:46ch}
+.gal-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gcard{display:grid;gap:12px;align-content:start}
+.gthumb{position:relative;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 30px rgba(30,45,35,.12);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer}
+.gthumb .cv{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--gs,.3));pointer-events:none}
+.gcard:hover .gthumb{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 2px 4px rgba(0,0,0,.06),0 24px 46px rgba(30,45,35,.18)}
+.gmeta{display:grid;gap:2px}.gmeta b{font-size:16.5px}.gmeta span{color:var(--mute);font-size:14px}
+.gcard .btn{justify-self:start}
+.gal-n{color:var(--mute);font-size:13.5px;margin:16px 0 0}
+@media(max-width:900px){.gal-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gal-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 14px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}.gal-g::-webkit-scrollbar{display:none}.gcard{flex:0 0 72%;scroll-snap-align:center}}
+.faq{margin:56px 0 0;max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;font-weight:700;font-size:16.5px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:2px solid var(--a2);border-bottom:2px solid var(--a2);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.faq details[open] p{animation:inUp .35s ease both}
+.faq a{color:var(--a2);font-weight:600}
 
 @media(max-width:900px){
   .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"ht" "art" "hc";min-height:0;row-gap:4px}
@@ -204,7 +229,7 @@ body[data-screen=home] .toast{left:50%}
       <div class="ht">
         <div class="hb rv" style="--d:.05s"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i>FreeForAllCV</div>
         <h1 class="rv" style="--d:.15s">Il tuo curriculum, pronto in pochi minuti</h1>
-        <p class="sub rv" style="--d:.28s">Scegli un modello, compila i campi e scarica il PDF. Oppure parti dal CV che hai già.</p>
+        <p class="sub rv" style="--d:.28s">Scegli un modello, compila i campi e scarica un PDF pronto per le candidature online. Oppure parti dal CV che hai già.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="stage" id="stage">
@@ -231,7 +256,7 @@ body[data-screen=home] .toast{left:50%}
         </div>
       </div>
       <div class="hc">
-        <ul class="pills rv" style="--d:.4s" aria-label="Caratteristiche"><li>Gratis</li><li>Senza registrazione</li><li>Da telefono</li></ul>
+        <ul class="pills rv" style="--d:.4s" aria-label="Caratteristiche"><li>Gratis, anche il PDF</li><li>Senza filigrana</li><li>Senza registrazione</li></ul>
         <div class="acts3 rv" style="--d:.52s">
           <button type="button" class="act pri" id="cNew"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Crea un nuovo CV</b><small>Scegli un modello e compila</small></span></button>
           <label class="act" for="pdfIn" id="pdfBtn"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></i><span><b id="pdfBtnT">Carica il tuo CV</b><small>Modifica il PDF che hai già</small></span><input type="file" id="pdfIn" accept="application/pdf,.pdf"></label>
@@ -242,21 +267,47 @@ body[data-screen=home] .toast{left:50%}
           <div class="confirm" id="nc">Hai una bozza salvata: iniziando da zero verrà cancellata. <button class="btn" type="button" id="ncNew">Inizia da zero</button><button class="btn" type="button" id="ncRes">Riprendi la bozza</button></div>
           <p class="imsg" id="imsg" role="status"></p>
           <div class="isum" id="isum"></div>
-          <div class="resume" id="resume"><div class="who" id="rWho"></div><button type="button" class="btn" id="rGo">Riprendi la bozza</button></div>
+          <div class="resume" id="resume"><div class="who" id="rWho"></div><button type="button" class="btn" id="rGo">Riprendi la bozza</button><button type="button" class="btn" id="rDel">Elimina</button></div>
         </div>
       </div>
     </div>
   </div>
   <div class="more">
+    <section class="gal" aria-labelledby="galT">
+      <div class="gal-h rv2"><h2 id="galT">Quattro modelli, pronti da compilare</h2><p>Ecco come può venire il tuo CV. Scegli un modello: potrai cambiarlo, e cambiare colore, in qualsiasi momento.</p></div>
+      <div class="gal-g" id="gal">
+        <article class="gcard rv2" data-g="0"><div class="gthumb" aria-hidden="true"></div><div class="gmeta"><b>Classico</b><span>Barra laterale e titoli eleganti</span></div><button type="button" class="btn" data-use="0">Usa questo modello</button></article>
+        <article class="gcard rv2" data-g="1" style="transition-delay:.08s"><div class="gthumb" aria-hidden="true"></div><div class="gmeta"><b>Moderno</b><span>Fascia in alto, due colonne</span></div><button type="button" class="btn" data-use="1">Usa questo modello</button></article>
+        <article class="gcard rv2" data-g="2" style="transition-delay:.16s"><div class="gthumb" aria-hidden="true"></div><div class="gmeta"><b>Minimal</b><span>Una colonna, sobrio e ordinato</span></div><button type="button" class="btn" data-use="2">Usa questo modello</button></article>
+        <article class="gcard rv2" data-g="3" style="transition-delay:.24s"><div class="gthumb" aria-hidden="true"></div><div class="gmeta"><b>Elegante</b><span>Intestazione centrata, serif</span></div><button type="button" class="btn" data-use="3">Usa questo modello</button></article>
+      </div>
+      <p class="gal-n">Esempi con nomi e dati inventati, in settori diversi.</p>
+    </section>
+
     <h2 class="rv2">Perché FreeForAllCV</h2>
     <ul class="feats">
-      <li class="rv2"><b>Gratis e senza registrazione</b><span>Nessun account, nessun abbonamento: apri, compila e scarica.</span></li>
-      <li class="rv2" style="transition-delay:.08s"><b>I tuoi dati restano a te</b><span>Il curriculum viene creato sul tuo dispositivo e non viene inviato a nessun server.</span></li>
-      <li class="rv2" style="transition-delay:.16s"><b>Quattro modelli, sei colori</b><span>Classico, Moderno, Minimal ed Elegante: cambi stile in un tocco senza perdere i dati.</span></li>
-      <li class="rv2" style="transition-delay:.24s"><b>Parti dal CV che hai già</b><span>Carica il PDF del tuo curriculum e modificalo invece di riscriverlo.</span></li>
+      <li class="rv2"><b>Gratis fino al download</b><span>Molti siti ti fanno pagare proprio quando scarichi. Qui il PDF è gratis, senza filigrana e senza abbonamenti.</span></li>
+      <li class="rv2" style="transition-delay:.06s"><b>Leggibile dai software di selezione</b><span>Il PDF contiene il testo vero del CV, così i sistemi ATS usati da molte aziende possono leggerlo.</span></li>
+      <li class="rv2" style="transition-delay:.12s"><b>I tuoi dati restano a te</b><span>Il curriculum viene creato sul tuo dispositivo e non viene inviato a nessun server.</span></li>
+      <li class="rv2" style="transition-delay:.18s"><b>Senza registrazione</b><span>Nessun account e nessuna email richiesta: apri il sito e inizi subito.</span></li>
+      <li class="rv2" style="transition-delay:.24s"><b>Quattro modelli, sei colori</b><span>Classico, Moderno, Minimal ed Elegante: cambi stile in un tocco senza perdere i dati.</span></li>
+      <li class="rv2" style="transition-delay:.30s"><b>Parti dal CV che hai già</b><span>Carica il PDF del tuo curriculum e modificalo invece di riscriverlo.</span></li>
     </ul>
+
+    <section class="faq" aria-labelledby="faqT">
+      <h2 id="faqT" class="rv2">Domande frequenti</h2>
+      <details class="rv2"><summary>È davvero gratis?</summary><p>Sì. Crei il curriculum e scarichi il PDF senza pagare nulla, senza filigrana e senza abbonamenti. Prima del download puoi lasciare una piccola donazione, ma è facoltativa: il CV si scarica in ogni caso.</p></details>
+      <details class="rv2"><summary>Devo registrarmi o lasciare la mia email?</summary><p>No. Non serve nessun account: apri il sito e inizi subito.</p></details>
+      <details class="rv2"><summary>Dove finiscono i miei dati?</summary><p>Restano sul tuo dispositivo, salvati nel browser come bozza, e non vengono inviati a nessun server. Anche il PDF che carichi per modificarlo viene letto solo sul tuo dispositivo. Puoi cancellare la bozza quando vuoi con il pulsante «Elimina» in questa pagina o dall'ultimo passo dell'editor. Trovi i dettagli nella <a href="privacy.html">pagina Privacy</a>.</p></details>
+      <details class="rv2"><summary>Il CV è leggibile dai software di selezione (ATS)?</summary><p>Sì. Il PDF contiene il testo del curriculum, non solo un'immagine: può essere selezionato, cercato e letto dai sistemi che molte aziende usano per analizzare le candidature.</p></details>
+      <details class="rv2"><summary>Posso modificare un CV che ho già?</summary><p>Sì. Con «Carica il tuo CV» scegli il PDF: leggiamo i dati e li inseriamo nei campi. Se il PDF è stato creato con FreeForAllCV, tutti i dati vengono ripristinati esattamente, foto compresa. Con altri PDF conviene ricontrollare ogni campo.</p></details>
+      <details class="rv2"><summary>Funziona dal telefono?</summary><p>Sì, il sito è pensato anche per il telefono. Puoi persino aggiungerlo alla schermata Home e usarlo come un'app, anche senza connessione.</p></details>
+      <details class="rv2"><summary>È un curriculum Europass?</summary><p>No, è un formato libero, accettato dalla maggior parte delle aziende. Se un bando o un concorso richiede espressamente il formato Europass, usa lo strumento ufficiale sul sito Europass.</p></details>
+      <details class="rv2"><summary>Posso cambiare modello dopo aver compilato tutto?</summary><p>Sì. Modello e colore si cambiano in qualsiasi momento, senza perdere i dati inseriti.</p></details>
+    </section>
+
     <aside class="guide rv2"><div><b>Non sai cosa scrivere?</b><span>La guida pratica spiega profilo, esperienze, competenze, lingue ed errori da evitare, con esempi per ogni settore.</span></div><a class="btn pri" href="come-scrivere-un-curriculum.html">Leggi la guida</a></aside>
-    <footer class="foot"><span>© 2026 FreeForAllCV</span><a href="come-scrivere-un-curriculum.html">Guida al curriculum</a></footer>
+    <footer class="foot"><span>© 2026 FreeForAllCV</span><nav class="foot-l" aria-label="Link utili"><a href="come-scrivere-un-curriculum.html">Guida al curriculum</a><a href="privacy.html">Privacy</a><a href="mailto:info@freeforallcv.it">info@freeforallcv.it</a></nav></footer>
   </div>
 </section>
 
@@ -590,7 +641,7 @@ const item=(w,hd,org,ds)=>`<div class="it">${w?`<span class="when">${esc(w)}</sp
 const R={
   name(){const n=f('nome'),c=f('cognome');if(!n&&!c)return'';const ph=(!n||n.ph)&&(!c||c.ph);return`<h1 class="${ph?'ph':''}">${esc([n?.t,c?.t].filter(Boolean).join(' '))}</h1>`},
   role(){const r=f('titolo');return r?`<p class="role${r.ph?' ph':''}">${esc(r.t)}</p>`:''},
-  pic(){if(!S.showPhoto)return'';if(S.photo)return`<div class="pic" style="background-image:url('${S.photo}')"></div>`;return NOPH()?'':`<div class="pic ph" style="color:var(--l)">${svg('user',1.4).replace('<svg','<svg width="45%" height="45%"')}</div>`},
+  pic(){if(!S.showPhoto)return'';if(S.photo&&/^data:image\/[a-z]+;base64,[A-Za-z0-9+\/]+=*$/.test(S.photo))return`<div class="pic" style="background-image:url('${S.photo}')"></div>`;return NOPH()?'':`<div class="pic ph" style="color:var(--l)">${svg('user',1.4).replace('<svg','<svg width="45%" height="45%"')}</div>`},
   contacts(){
     const addr=[S.indirizzo,S.citta].map(x=>String(x||'').trim()).filter(Boolean).join('\n');
     const rows=[['tel','telefono'],['mail','email'],['pin','__addr'],['web','web'],['cake','nascita'],['car','patenti']].map(([ic,k])=>{
@@ -618,7 +669,7 @@ const LAY={
   minimal:()=>`<header>${R.pic()}<div class="nm">${R.name()}${R.role()}</div><div>${R.contacts()}</div></header>${R.about('Profilo')}${R.exp()}${R.edu()}${R.skills(true)}${R.cert()}${R.lang()}${R.int()}${R.priv()}`,
   elegant:()=>`<header>${R.pic()}${R.name()}${R.role()}${R.contacts()}</header>${R.about('Profilo')}${R.exp()}${R.edu()}<div class="two"><div>${R.skills()}</div><div>${R.lang()}${R.int()}</div></div>${R.cert()}${R.priv()}`
 };
-const cvHTML=exp=>{EXP=exp;const p=PAL[S.pal]||PAL[0];const out=`<div class="cv ${S.tpl}" style="--t:${p.t};--l:${p.l};--a:${p.a}">${(LAY[S.tpl]||LAY.classic)()}</div>`;EXP=false;return out};
+const cvHTML=exp=>{EXP=exp;const p=PAL[S.pal]||PAL[0];const out=`<div class="cv ${TPL.some(t=>t.id===S.tpl)?S.tpl:'classic'}" style="--t:${p.t};--l:${p.l};--a:${p.a}">${(LAY[S.tpl]||LAY.classic)()}</div>`;EXP=false;return out};
 
 /* Impaginazione: le sezioni restano intere; quelle troppo lunghe si dividono solo tra una voce e l'altra, con il titolo ripetuto */
 function paginate(cv){
@@ -702,7 +753,7 @@ function body(){
     <label class="chk"><input type="checkbox" data-k="showPhoto" ${S.showPhoto?'checked':''}> Includi la foto nel curriculum</label>
     <div class="note"><p style="margin:0">Non sai da dove partire? Inserisci dati di esempio e poi sostituiscili con i tuoi.</p><button type="button" class="btn" id="sample" style="margin-top:10px">Compila con l'esempio</button>
     <div class="confirm" id="sc">I dati che hai già inserito verranno sostituiti. <button class="btn" type="button" id="scy">Sì, sostituisci</button><button class="btn" type="button" id="scn">Annulla</button></div></div>`;
-  case 1:return`${S.showPhoto?`<div class="photo"><div class="av" id="av" style="${S.photo?`background-image:url('${S.photo}')`:''}">${S.photo?'':svg('user',1.5).replace('<svg','<svg width="34" height="34"')}</div><div><p class="lbl" style="margin:0 0 8px">Foto</p><div class="acts"><label class="btn" for="ph">${S.photo?'Cambia foto':'Carica foto'}</label>${S.photo?'<button class="btn" type="button" id="phx">Rimuovi</button>':''}</div><input type="file" id="ph" accept="image/*"></div></div>`:''}
+  case 1:return`${S.showPhoto?`<div class="photo"><div class="av" id="av" style="${S.photo&&/^data:image\/[a-z]+;base64,[A-Za-z0-9+\/]+=*$/.test(S.photo)?`background-image:url('${S.photo}')`:''}">${S.photo?'':svg('user',1.5).replace('<svg','<svg width="34" height="34"')}</div><div><p class="lbl" style="margin:0 0 8px">Foto</p><div class="acts"><label class="btn" for="ph">${S.photo?'Cambia foto':'Carica foto'}</label>${S.photo?'<button class="btn" type="button" id="phx">Rimuovi</button>':''}</div><input type="file" id="ph" accept="image/*"></div></div>`:''}
     <div class="row2">${fld('nome','Nome','Il tuo nome',{ac:'given-name'})}${fld('cognome','Cognome','Il tuo cognome',{ac:'family-name'})}</div>
     ${fld('titolo','Titolo o qualifica','Es. diploma, laurea o professione',{hint:'Compare sotto il nome.'})}
     <div class="row2">${fld('telefono','Telefono','Numero di cellulare',{type:'tel',ac:'tel'})}${fld('email','Email','nome@esempio.it',{type:'email',ac:'email'})}</div>
@@ -718,8 +769,8 @@ function body(){
     ${fld('file','Nome del file','',{hint:'Senza estensione: aggiungiamo noi .pdf'})}
     <button class="btn pri" type="button" id="dl" style="width:100%;min-height:52px;font-size:16px">Scarica il curriculum in PDF</button>
     <p class="msg" id="msg" role="status"></p>
-    <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><button class="btn" type="button" id="reset">Ricomincia da capo</button>
-    <div class="confirm" id="rc">Cancellare tutti i dati inseriti? <button class="btn" type="button" id="rcy" style="color:#a24a3f">Sì, cancella</button><button class="btn" type="button" id="rcn">Annulla</button></div></div>`;
+    <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><p class="note" style="margin-bottom:12px">I dati restano salvati solo in questo browser. Se usi un computer condiviso (scuola, biblioteca, ufficio), dopo aver scaricato il CV cancellali.</p><button class="btn" type="button" id="reset">Cancella i miei dati e ricomincia</button>
+    <div class="confirm" id="rc">Cancellare tutti i dati da questo dispositivo? <button class="btn" type="button" id="rcy" style="color:#a24a3f">Sì, cancella</button><button class="btn" type="button" id="rcn">Annulla</button></div></div>`;
   }}
 
 function done(i){return[1,S.nome||S.cognome||S.email,S.about,S.edu.some(filled),S.exp.some(filled),S.competenze||S.soft,S.cert.some(filled),S.lang.some(filled),0][i]}
@@ -762,7 +813,7 @@ pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   else if(b.id==='dl')askDonation(b);
   else if(b.id==='reset')document.getElementById('rc').classList.add('on');
   else if(b.id==='rcn')document.getElementById('rc').classList.remove('on');
-  else if(b.id==='rcy'){S=BLANK();applyAccent();step=0;draw();update()}});
+  else if(b.id==='rcy'){wipeData();step=0;screen('home');toast('Dati cancellati da questo dispositivo.')}});
 stepsEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 document.getElementById('back').onclick=()=>go(step-1);
 document.getElementById('next').onclick=()=>go(step+1);
@@ -933,6 +984,24 @@ async function findPhoto(pdfjs,P){
 let DL=null;
 (async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=null}})();
 const fileName=()=>{const n=[S.nome,S.cognome].map(x=>String(x||'').trim()).filter(Boolean).join(' ');return'CV '+(n||'curriculum')};
+/* Livello di testo per i software di selezione (ATS): ogni riga del CV, nella stessa posizione, come testo invisibile sotto l'immagine */
+const WIN='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+const winAnsi=t=>[...t].map(c=>c.charCodeAt(0)<256||WIN.includes(c)?c:(c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\xff]/g,'')||'')).join('');
+function collectText(cv){const base=cv.getBoundingClientRect(),out=[],rng=document.createRange();
+  const tw=document.createTreeWalker(cv,NodeFilter.SHOW_TEXT);let n;
+  while((n=tw.nextNode())){const t=n.nodeValue;if(!t||!t.trim())continue;const el=n.parentElement,cs=getComputedStyle(el);
+    if(cs.visibility==='hidden'||cs.display==='none')continue;const fs=parseFloat(cs.fontSize)||12;let line=null,m;const re=/\S+/g;
+    while((m=re.exec(t))){rng.setStart(n,m.index);rng.setEnd(n,m.index+m[0].length);const r=rng.getClientRects()[0];if(!r||!r.width)continue;
+      const x=r.left-base.left,top=r.top-base.top;
+      if(line&&Math.abs(top-line.top)<r.height*.5&&x>=line.r-1){line.t+=' '+m[0];line.r=x+r.width}
+      else{if(line)out.push(line);line={t:m[0],x,top,r:x+r.width,h:r.height,fs}}}
+    if(line)out.push(line)}
+  return out}
+function addTextLayer(pdf,lines,pages){const PX=210/794,PT=595.28/794;pdf.setFont('helvetica','normal');
+  for(const l of lines){const p=Math.min(pages-1,Math.max(0,Math.floor((l.top+l.h/2)/PAGE)));const str=winAnsi(l.t).trim();if(!str)continue;
+    const size=Math.max(4,l.fs*PT);pdf.setPage(p+1);pdf.setFontSize(size);
+    const yb=(l.top-p*PAGE)+l.h/2+l.fs*.33,w=pdf.getTextWidth(str),target=(l.r-l.x)*PX;
+    pdf.text(str,l.x*PX,yb*PX,{renderingMode:'invisible',horizontalScale:w>0?Math.min(4,Math.max(.25,target/w)):1})}}
 async function exportPdf(btn){
   const msg=document.getElementById('msg');const say=(t,c='')=>{msg.textContent=t;msg.className='msg '+c};
   if(!window.html2canvas||!window.jspdf){say('Gli strumenti per il PDF non si sono caricati. Ricarica la pagina e riprova.','err');return}
@@ -942,13 +1011,16 @@ async function exportPdf(btn){
     await document.fonts.ready;
     box.innerHTML=cvHTML(true);document.body.appendChild(box);const cv=box.firstElementChild;
     const pages=paginate(cv);
+    const txt=collectText(cv);
     const can=await html2canvas(cv,{scale:2.5,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:900});
     const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
     const sh=Math.round(can.height/pages);
     for(let p=0;p<pages;p++){const c=document.createElement('canvas');c.width=can.width;c.height=sh;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,sh);x.drawImage(can,0,p*sh,can.width,sh,0,0,can.width,sh);
       if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',0,0,210,297,undefined,'FAST')}
+    try{addTextLayer(pdf,txt,pages)}catch(e){}
     const name=(String(S.file||'').trim()||fileName()).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.pdf';
-    const snap={...S};delete snap.file;
+    /* nel PDF si salvano solo i dati del CV: niente foto se l'utente ha scelto di non mostrarla, niente nome file */
+    const snap={...S};delete snap.file;if(!S.showPhoto)snap.photo='';
     pdf.setProperties({title:name.replace(/\.pdf$/,''),subject:'Curriculum creato con FreeForAllCV',creator:'FreeForAllCV (freeforallcv.it)',keywords:'CREACV1:'+btoa(unescape(encodeURIComponent(JSON.stringify(snap))))});
     const blob=pdf.output('blob');
     if(DL){
@@ -1007,6 +1079,7 @@ function screen(n){document.body.dataset.screen=n;toastEl.classList.remove('on')
 function renderHome(){const r=document.getElementById('resume');document.getElementById('nc').classList.remove('on');
   if(hasData()){const n=[S.nome,S.cognome].filter(x=>String(x||'').trim()).join(' ');
     document.getElementById('rWho').innerHTML=`<b>Hai una bozza salvata</b><span>${esc(n||'Curriculum senza nome')}${S.titolo?' · '+esc(S.titolo):''}</span>`;r.classList.add('on')}else r.classList.remove('on')}
+function wipeData(){S=BLANK();try{localStorage.removeItem('cv-draft-v1');['cv-step','cv-screen','cv-don'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}applyAccent();preview()}
 function startNew(){const keep={tpl:S.tpl,pal:S.pal};S=Object.assign(BLANK(),keep);update();step=0;screen('editor')}
 const imsgSay=(t,c='')=>{imsg.textContent=t;imsg.className='imsg '+c};
 async function handleFile(f){
@@ -1038,15 +1111,17 @@ function showSummary(res,name){
     <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn pri" id="iOpen">Apri e modifica</button><button type="button" class="btn" id="iAgain">Scegli un altro PDF</button></div>`;
   isum.classList.add('on');imsgSay('');isum.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function applyImport(){if(!pending)return;
-  if(pending.full){S=Object.assign(BLANK(),pending.full)}
+  if(pending.full){S=clean(pending.full)}
   else{const d={...pending.data};delete d.__other;for(const k of Object.keys(d))if(d[k]===undefined||d[k]==='')delete d[k];
-    S=Object.assign(BLANK(),{tpl:S.tpl,pal:S.pal},d,{ex:false,showPhoto:d.photo?true:S.showPhoto});}
+    S=clean(Object.assign({},{tpl:S.tpl,pal:S.pal},d,{ex:false,showPhoto:!!d.photo||S.showPhoto}));}
   const was=!!pending.full;pending=null;isum.classList.remove('on');applyAccent();update();step=was?8:1;screen('editor');
   toast(was?'CV ripristinato con tutti i dati.':'CV importato: controlla ogni passo, la lettura automatica può sbagliare.')}
 document.getElementById('home').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='cNew'){if(hasData())document.getElementById('nc').classList.add('on');else startNew()}
   else if(b.id==='ncNew')startNew();
   else if(b.id==='ncRes'||b.id==='rGo')screen('editor');
+  else if(b.id==='rDel'){if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Conferma eliminazione';b.style.color='#b0493d';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Elimina';b.style.color=''}},5000);return}
+    wipeData();renderHome();toast('Bozza eliminata da questo dispositivo.')}
   else if(b.id==='iOpen')applyImport();
   else if(b.id==='iAgain'){isum.classList.remove('on');pending=null;pdfIn.click()}});
 pdfIn.addEventListener('change',()=>handleFile(pdfIn.files[0]));
@@ -1054,6 +1129,46 @@ pdfIn.addEventListener('change',()=>handleFile(pdfIn.files[0]));
 ['dragleave','drop'].forEach(t=>dropEl.addEventListener(t,e=>{e.preventDefault();if(t==='dragleave'&&dropEl.contains(e.relatedTarget))return;dropEl.classList.remove('over')}));
 dropEl.addEventListener('drop',e=>handleFile(e.dataTransfer&&e.dataTransfer.files[0]));
 document.getElementById('homeBtn').onclick=()=>{view('edit');screen('home')};
+/* ---------- Galleria dei modelli: CV di esempio con persone inventate ---------- */
+function avatar(bg,skin,hair,shirt,long){const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');
+  x.fillStyle=bg;x.fillRect(0,0,240,240);
+  x.fillStyle=shirt;x.beginPath();x.ellipse(120,262,98,84,0,Math.PI,0);x.fill();
+  x.fillStyle=skin;x.fillRect(104,150,32,30);
+  if(long){x.fillStyle=hair;x.beginPath();x.ellipse(120,118,58,72,0,0,Math.PI*2);x.fill()}
+  x.fillStyle=skin;x.beginPath();x.ellipse(120,112,42,50,0,0,Math.PI*2);x.fill();
+  x.fillStyle=hair;x.beginPath();x.ellipse(120,82,46,30,0,Math.PI,0);x.fill();x.beginPath();x.ellipse(120,74,44,22,0,0,Math.PI*2);x.fill();
+  return c.toDataURL('image/png')}
+const DEMO=[
+ {tpl:'classic',pal:0,showPhoto:true,av:['#cfdccf','#e8c4a8','#5a3a28','#4d6b55',1],nome:'Sara',cognome:'Martini',titolo:'Addetta alle vendite',telefono:'+39 340 000 1122',email:'sara.martini@esempio.it',citta:'20121 – Milano',patenti:'Patente B',
+  about:'Lavoro da tre anni nel commercio al dettaglio. Mi piace il contatto con i clienti e so mantenere ordine e calma anche nei giorni di maggiore affluenza.',
+  edu:[{periodo:'2016 – 2021',istituto:'Istituto tecnico commerciale, Milano',titolo:'Diploma in Amministrazione, finanza e marketing',desc:''}],
+  exp:[{periodo:'Marzo 2023 – oggi',ruolo:'Addetta alle vendite',azienda:'Boutique Aurora, Milano',desc:'Accoglienza e consulenza ai clienti, cassa e chiusure giornaliere, allestimento vetrine.'},{periodo:'Giugno 2021 – Febbraio 2023',ruolo:'Commessa',azienda:'Supermercato di quartiere, Milano',desc:'Rifornimento scaffali, banco gastronomia e gestione resi.'}],
+  competenze:'Cassa e POS\nGestione del magazzino\nAllestimento vetrine',soft:'Lavoro di squadra\nGentilezza con il pubblico',lang:[{lingua:'Italiano',livello:'Madrelingua'},{lingua:'Inglese',livello:'B1'}],interessi:'Moda, fotografia, corsa'},
+ {tpl:'modern',pal:2,showPhoto:true,av:['#cddfeb','#c99a7a','#2b2522','#3d6888',0],nome:'Luca',cognome:'Bianchi',titolo:'Cuoco capo partita',telefono:'+39 347 000 3344',email:'luca.bianchi@esempio.it',citta:'10121 – Torino',patenti:'Patente B',
+  about:'Cuoco con sei anni di esperienza in ristoranti e hotel. Organizzato, attento all\'igiene e alla qualità delle materie prime, abituato a lavorare in brigata.',
+  exp:[{periodo:'Aprile 2022 – oggi',ruolo:'Capo partita primi',azienda:'Ristorante Il Portico, Torino',desc:'Preparazione dei primi piatti, gestione degli ordini ai fornitori e formazione dei commis.'},{periodo:'Maggio 2019 – Marzo 2022',ruolo:'Commis di cucina',azienda:'Hotel Belvedere, Sestriere',desc:'Linea calda, preparazioni di base e stagioni invernali.'}],
+  edu:[{periodo:'2014 – 2019',istituto:'Istituto alberghiero, Torino',titolo:'Diploma in Enogastronomia',desc:''}],
+  cert:[{anno:'2023',titolo:'Attestato HACCP',ente:'Ente di formazione regionale'}],
+  competenze:'Cucina tradizionale italiana\nPasta fresca\nGestione food cost',soft:'Resistenza allo stress\nPuntualità\nLavoro in brigata',lang:[{lingua:'Italiano',livello:'Madrelingua'},{lingua:'Inglese',livello:'A2'},{lingua:'Francese',livello:'A2'}]},
+ {tpl:'minimal',pal:5,showPhoto:false,nome:'Elena',cognome:'Ricci',titolo:'Impiegata amministrativa',telefono:'+39 333 000 5566',email:'elena.ricci@esempio.it',citta:'40121 – Bologna',web:'linkedin.com/in/elena-ricci',
+  about:'Impiegata con esperienza in contabilità di base, fatturazione e gestione dei documenti. Precisa e organizzata, abituata a rispettare le scadenze.',
+  exp:[{periodo:'Settembre 2020 – oggi',ruolo:'Impiegata amministrativa',azienda:'Studio di consulenza, Bologna',desc:'Fatturazione, prima nota, archivio e rapporti con i clienti.'},{periodo:'Gennaio 2019 – Agosto 2020',ruolo:'Receptionist',azienda:'Centro medico, Bologna',desc:'Accoglienza, gestione appuntamenti e centralino.'}],
+  edu:[{periodo:'2013 – 2018',istituto:'Liceo delle scienze umane, Bologna',titolo:'Diploma di liceo',desc:''}],
+  competenze:'Fatturazione elettronica\nFogli di calcolo\nGestione archivio',soft:'Precisione\nRiservatezza',lang:[{lingua:'Italiano',livello:'Madrelingua'},{lingua:'Inglese',livello:'B2'}]},
+ {tpl:'elegant',pal:3,showPhoto:true,av:['#dad5ed','#b98463','#1f1a17','#5c538e',0],nome:'Marco',cognome:'Esposito',titolo:'Operatore socio-sanitario (OSS)',telefono:'+39 349 000 7788',email:'marco.esposito@esempio.it',citta:'80121 – Napoli',patenti:'Patente B',
+  about:'Operatore socio-sanitario con esperienza in residenze per anziani e assistenza domiciliare. Paziente, empatico e affidabile nei turni.',
+  exp:[{periodo:'Ottobre 2021 – oggi',ruolo:'OSS',azienda:'Residenza per anziani, Napoli',desc:'Igiene e cura della persona, supporto ai pasti, collaborazione con il personale infermieristico.'},{periodo:'Febbraio 2020 – Settembre 2021',ruolo:'Assistente domiciliare',azienda:'Cooperativa sociale, Napoli',desc:'Assistenza a domicilio a persone non autosufficienti.'}],
+  edu:[{periodo:'2019 – 2020',istituto:'Ente di formazione accreditato, Napoli',titolo:'Qualifica di Operatore socio-sanitario',desc:''}],
+  competenze:'Mobilizzazione del paziente\nPrimo soccorso\nRilevazione parametri vitali',soft:'Empatia\nLavoro in équipe',lang:[{lingua:'Italiano',livello:'Madrelingua'},{lingua:'Inglese',livello:'A2'}],interessi:'Volontariato, calcio'}
+];
+function renderDemo(d){const keep=S;S=Object.assign(BLANK(),d,{ex:false,privacy:false});if(d.av)S.photo=avatar(...d.av);
+  const h=cvHTML(true);S=keep;return h}
+function drawGallery(){document.querySelectorAll('.gcard').forEach(card=>{const d=DEMO[+card.dataset.g],th=card.querySelector('.gthumb');th.innerHTML=renderDemo(d);
+    const fit=()=>th.style.setProperty('--gs',(th.clientWidth/794).toFixed(4));fit();new ResizeObserver(fit).observe(th)})}
+document.getElementById('gal').addEventListener('click',e=>{const card=e.target.closest('.gcard');if(!card)return;if(!e.target.closest('[data-use],.gthumb'))return;
+  const d=DEMO[+card.dataset.g];S.tpl=d.tpl;S.pal=d.pal;applyAccent();
+  if(hasData()){update();step=0;screen('editor');toast('Modello '+TPL.find(t=>t.id===d.tpl).n+' applicato alla tua bozza.')}else{startNew()}});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(drawGallery);
 /* animazioni della copertina: scala dei fogli, colori che cambiano, comparsa delle sezioni */
 {const art=document.querySelector('.art'),stage=document.getElementById('stage');
   const roA=new ResizeObserver(()=>{const w=art.clientWidth,cap=innerWidth<=640?.56:innerWidth<=900?.72:1;art.style.setProperty('--s',Math.min(cap,Math.max(.45,w/540)).toFixed(3))});roA.observe(art);
@@ -1067,6 +1182,21 @@ document.getElementById('homeBtn').onclick=()=>{view('edit');screen('home')};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.ib,.tpl,.act,.steps button,.seg button,.sw button');if(!b||b.disabled)return;
   const r=b.getBoundingClientRect(),d=Math.hypot(r.width,r.height)*2,sp=document.createElement('span');sp.className='rp';
   sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
+/* Sicurezza: ogni dato che arriva da fuori (bozza salvata, PDF importato) passa da qui.
+   Solo i campi previsti, solo testo, lunghezze limitate, modello/colore/livello da elenchi fissi, foto solo come immagine valida. */
+function clean(o){const b=BLANK();if(!o||typeof o!=='object')return b;
+  const str=(v,n)=>typeof v==='string'||typeof v==='number'?String(v).slice(0,n):'';
+  for(const k of Object.keys(b)){if(!Object.prototype.hasOwnProperty.call(o,k))continue;const v=o[k];
+    if(LISTS[k]){if(!Array.isArray(v))continue;const keys=LISTS[k].f.map(x=>x[0]);
+      b[k]=v.slice(0,40).filter(x=>x&&typeof x==='object').map(x=>Object.fromEntries(keys.map(kk=>[kk,str(x[kk],3000)])));
+      if(k==='lang')b[k].forEach(x=>{if(x.livello&&!LEV.includes(x.livello))x.livello=''})}
+    else if(typeof b[k]==='boolean')b[k]=v===true;
+    else if(k==='pal')b[k]=Math.min(PAL.length-1,Math.max(0,parseInt(v,10)||0));
+    else if(k==='tpl')b[k]=TPL.some(t=>t.id===v)?v:'classic';
+    else if(k==='photo')b[k]=typeof v==='string'&&v.length<4e6&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(v)?v:'';
+    else b[k]=str(v,k==='about'||k==='privTxt'||k==='competenze'||k==='soft'||k==='competenzeIntro'?6000:300)}
+  return b}
+S=clean(S);
 applyAccent();draw();preview();
 let sc0='home';try{sc0=sessionStorage.getItem('cv-screen')||'home'}catch(e){}screen(sc0==='editor'?'editor':'home');
 document.fonts&&document.fonts.ready.then(preview);

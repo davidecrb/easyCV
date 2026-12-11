@@ -1,6 +1,6 @@
 // Cache per l'uso offline. Le pagine: prima la rete (aggiornamenti), poi la cache. Il resto: prima la cache.
-const V='freeforallcv-v16';
-const CORE=['./','index.html','come-scrivere-un-curriculum.html','privacy.html','manifest.webmanifest','fonts.css','lib/html2canvas.min.js','lib/jspdf.umd.min.js','lib/pdf.min.js','lib/pdf.worker.min.js','icons/icon-192.png','icons/icon-512.png'];
+const V='freeforallcv-v17';
+const CORE=['./','index.html','app.js','come-scrivere-un-curriculum.html','privacy.html','manifest.webmanifest','fonts.css','lib/html2canvas.min.js','lib/jspdf.umd.min.js','lib/pdf.min.js','lib/pdf.worker.min.js','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
